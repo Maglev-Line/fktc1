@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="元旦迎新晚会 2027 疯狂填词互动页面：依次输入 19 个词，一键生成专属爆笑故事。" />
+  <meta name="theme-color" content="#140c33" />
+  <title>疯狂填词 · 元旦迎新晚会 2027</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎉</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <!-- 填词页（尚未发布最终结果时显示，打开即可直接输入） -->
+    <section id="screen-form" class="screen active">
+      <div class="form-cancel-row" id="form-cancel-row" hidden>
+        <button id="btn-cancel-edit" class="link-btn" type="button">← 放弃修改，返回最终结果</button>
+        <button id="btn-unpublish-form" class="link-btn danger" type="button">取消发布（所有人回到填词页）</button>
+      </div>
+      <p class="sync-warning" id="sync-warning" hidden>⚠ 云同步不可用：请通过 Git 或 Netlify CLI 部署（需包含 netlify/functions），仅拖拽静态文件无法共享结果。</p>
+      <header class="form-top">
+        <span class="brand">🎆 疯狂填词<span class="brand-sub"> · 元旦迎新晚会 2027</span></span>
+        <span id="step-label">第 1 / 19 个词</span>
+      </header>
+      <div class="progress-track" role="progressbar" aria-label="填词进度" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <form class="prompt-card" id="word-form" autocomplete="off" novalidate>
+        <h2 class="prompt-label" id="prompt-label">动词</h2>
+        <p class="prompt-hint" id="prompt-hint">比如：跳舞、偷吃</p>
+
+        <input
+          id="word-input"
+          class="word-input"
+          type="text"
+          name="word"
+          maxlength="24"
+          placeholder="请输入动词"
+          aria-labelledby="prompt-label"
+          enterkeyhint="next"
+        />
+
+        <div class="form-actions">
+          <button id="btn-prev" class="btn ghost" type="button" hidden>← 上一步</button>
+          <button id="btn-next" class="btn primary" type="submit">下一步 →</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="screen-result" class="screen">
+      <article class="story-card">
+        <p class="story-kicker">✨ 疯狂填词 · 元旦迎新晚会 2027 ✨</p>
+        <h2 class="story-title" id="story-title"></h2>
+        <div class="story-body" id="story-body"></div>
+        <div class="pager" id="pager">
+          <button id="btn-page-prev" class="pager-btn" type="button" aria-label="上一页">←</button>
+          <span id="page-indicator" class="page-indicator" aria-live="polite">1 / 7</span>
+          <button id="btn-page-next" class="pager-btn" type="button" aria-label="下一页">→</button>
+        </div>
+      </article>
+
+      <div class="result-actions">
+        <button id="btn-copy" class="btn primary" type="button">复制故事 📋</button>
+        <button id="btn-edit" class="btn ghost" type="button" hidden>修改词语</button>
+        <button id="btn-restart" class="btn ghost" type="button" hidden>重新开始</button>
+      </div>
+
+      <div class="result-links">
+        <button id="btn-undo" class="link-btn" type="button" hidden>撤销最终结果</button>
+        <button id="btn-cancel-final" class="link-btn" type="button" hidden>放弃修改，返回最终结果</button>
+        <button id="btn-unpublish-result" class="link-btn danger" type="button" hidden>取消发布（所有人回到填词页）</button>
+        <button id="btn-retry" class="link-btn" type="button" hidden>重新发布</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="story.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

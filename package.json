@@ -1,0 +1,8 @@
+{
+  "name": "crazy-fill",
+  "private": true,
+  "description": "疯狂填词 · 元旦迎新晚会 2027",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.13"
+  }
+}
